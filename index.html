@@ -188,6 +188,30 @@
     .arrow { position: relative; margin-inline-start: auto; color: var(--muted); transition: transform .3s, color .3s; font-size: 1.2rem; }
     .card:hover .arrow { transform: translate(4px, -4px); color: #fff; }
 
+    /* ---------- roblox games ---------- */
+    .games { width: min(980px, 100%); display: grid; gap: 1.3rem; }
+    .games h2 {
+      display: flex; align-items: center; gap: 1.1rem;
+      font: 800 clamp(.95rem, 3.4vw, 1.2rem) 'Orbitron', 'Outfit', sans-serif;
+      letter-spacing: .24em; text-transform: uppercase;
+      animation: rise .9s .85s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .games h2::before, .games h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(160, 140, 255, .5)); }
+    .games h2::after { transform: scaleX(-1); }
+    .card.game { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+    .shot { position: relative; aspect-ratio: 25 / 14; overflow: hidden; background: linear-gradient(145deg, #2c1a86, #0c0626); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .4s; }
+    .card.game:hover .shot img, .card.game:focus-visible .shot img { transform: scale(1.06); }
+    .info { position: relative; display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem 1.1rem; }
+    .card.testing .shot img { filter: grayscale(1) brightness(.6); }
+    .card.testing:hover .shot img, .card.testing:focus-visible .shot img { filter: grayscale(1) brightness(.75); }
+    .card.testing .txt b { color: #b9b5cf; }
+    .badge {
+      position: absolute; top: .75rem; left: .75rem; padding: .4rem .75rem; border-radius: 999px;
+      font: 600 .66rem 'Orbitron', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff;
+      background: rgba(12, 8, 32, .88); border: 1px solid rgba(255, 255, 255, .4);
+    }
+
     /* ---------- misc ---------- */
     footer {
       position: relative; z-index: 3; padding: 1rem 1rem calc(1.4rem + env(safe-area-inset-bottom));
@@ -260,6 +284,24 @@
         <span class="ico"><i></i></span><span class="txt"><b>X / Twitter</b><span>@notsmf</span></span><span class="arrow">↗</span>
       </a>
     </nav>
+
+    <section class="games" aria-labelledby="games-title">
+      <h2 id="games-title">My Roblox Games</h2>
+      <div class="grid">
+        <a class="card game" style="--i:6; --c:#ff8a3d" href="https://www.roblox.com/games/85135244918078/Trap-Keepers" target="_blank" rel="noopener">
+          <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-451908ed7be0ba92e40656cdba03ac77/500/280/Image/Jpeg/noFilter" data-backup="images/trap-keepers.jpg" alt="" width="500" height="280" /></span>
+          <span class="info"><span class="txt"><b>Trap Keepers</b><span>Co-op Defense</span></span><span class="arrow">↗</span></span>
+        </a>
+        <a class="card game" style="--i:7; --c:#ff5cc8" href="https://www.roblox.com/games/106105534821512/Chaos-Cat-Shop" target="_blank" rel="noopener">
+          <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-6e1d6b9560526a7e7bcdec2f9cd1b6ed/500/280/Image/Jpeg/noFilter" data-backup="images/chaos-cat-shop.jpg" alt="" width="500" height="280" /></span>
+          <span class="info"><span class="txt"><b>Chaos Cat Shop 🐱</b><span>Breed Cats</span></span><span class="arrow">↗</span></span>
+        </a>
+        <a class="card game testing" style="--i:8; --c:#8d89a6" href="https://www.roblox.com/games/112707233191873/Dracoria" target="_blank" rel="noopener">
+          <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-233f5974e04be6e590fe1365e87b8391/500/280/Image/Jpeg/noFilter" data-backup="images/dracoria.jpg" alt="" width="500" height="280" /><span class="badge">Testing</span></span>
+          <span class="info"><span class="txt"><b>Dracoria</b><span>Dragon Swarm Simulator</span></span><span class="arrow">↗</span></span>
+        </a>
+      </div>
+    </section>
 
   </main>
 
@@ -460,7 +502,7 @@
   });
 
   /* icon fallback: if the icon CDN is unreachable, show the first letter */
-  document.querySelectorAll('.card').forEach(card => {
+  document.querySelectorAll('.card:not(.game)').forEach(card => {
     const m = /url\((.+?)\)/.exec(card.getAttribute('style') || '');
     const ico = card.querySelector('.ico');
     ico.dataset.l = card.querySelector('b').textContent.charAt(0);
@@ -468,6 +510,16 @@
     const img = new Image();
     img.onerror = () => card.classList.add('noicon');
     img.src = m[1];
+  });
+
+  /* game pictures: if Roblox's copy stops loading, try the one saved in /images, else show the plain background */
+  document.querySelectorAll('.shot img').forEach(img => {
+    const fail = () => {
+      if (img.dataset.backup) { img.src = img.dataset.backup; delete img.dataset.backup; }
+      else img.style.visibility = 'hidden';
+    };
+    img.addEventListener('error', fail);
+    if (img.complete && !img.naturalWidth) fail();
   });
 
   /* ---------- typed tagline ---------- */
