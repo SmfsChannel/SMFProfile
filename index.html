@@ -198,6 +198,7 @@
     }
     .games h2::before, .games h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(160, 140, 255, .5)); }
     .games h2::after { transform: scaleX(-1); }
+    .games .grid { grid-template-columns: repeat(2, 1fr); }
     .card.game { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
     .shot { position: relative; aspect-ratio: 25 / 14; overflow: hidden; background: linear-gradient(145deg, #2c1a86, #0c0626); }
     .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .4s; }
@@ -238,7 +239,7 @@
     }
     @media (max-width: 520px) {
       main { padding-top: 4.5rem; gap: 2rem; }
-      .grid { grid-template-columns: 1fr; gap: .8rem; }
+      .grid, .games .grid { grid-template-columns: 1fr; gap: .8rem; }
       .logo-wrap { padding: 1.2rem 1.6rem; }
       .warp-btn { padding: .55rem .8rem; font-size: .64rem; }
       footer { font-size: .66rem; }
@@ -296,7 +297,11 @@
           <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-6e1d6b9560526a7e7bcdec2f9cd1b6ed/500/280/Image/Jpeg/noFilter" data-backup="images/chaos-cat-shop.jpg" alt="" width="500" height="280" /></span>
           <span class="info"><span class="txt"><b>Chaos Cat Shop 🐱</b><span>Breed Cats</span></span><span class="arrow">↗</span></span>
         </a>
-        <a class="card game testing" style="--i:8; --c:#8d89a6" href="https://www.roblox.com/games/112707233191873/Dracoria" target="_blank" rel="noopener">
+        <a class="card game" style="--i:8; --c:#5dff9b" href="https://www.roblox.com/games/120803723995287/Unleash-Steal-a-Beast" target="_blank" rel="noopener">
+          <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-49b5e83a037216cfc4b0a44683ffddee/768/432/Image/Png/noFilter" data-backup="images/unleash-steal-a-beast.jpg" alt="" width="768" height="432" /></span>
+          <span class="info"><span class="txt"><b>Unleash &amp; Steal a Beast</b><span>Beast Tycoon</span></span><span class="arrow">↗</span></span>
+        </a>
+        <a class="card game testing" style="--i:9; --c:#8d89a6" href="https://www.roblox.com/games/112707233191873/Dracoria" target="_blank" rel="noopener">
           <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-233f5974e04be6e590fe1365e87b8391/500/280/Image/Jpeg/noFilter" data-backup="images/dracoria.jpg" alt="" width="500" height="280" /><span class="badge">Testing</span></span>
           <span class="info"><span class="txt"><b>Dracoria</b><span>Dragon Swarm Simulator</span></span><span class="arrow">↗</span></span>
         </a>
