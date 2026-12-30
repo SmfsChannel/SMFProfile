@@ -198,7 +198,8 @@
     }
     .games h2::before, .games h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(160, 140, 255, .5)); }
     .games h2::after { transform: scaleX(-1); }
-    .games .grid { grid-template-columns: repeat(2, 1fr); width: min(720px, 100%); margin-inline: auto; } /* 720px = size of the game cards on PC */
+    .games .grid { --cols: 3; display: flex; flex-wrap: wrap; justify-content: center; } /* --cols = games per row on PC */
+    .games .card { flex: none; width: calc((100% - (var(--cols) - 1) * 1.1rem) / var(--cols)); }
     .card.game { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
     .shot { position: relative; aspect-ratio: 25 / 14; overflow: hidden; background: linear-gradient(145deg, #2c1a86, #0c0626); }
     .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .4s; }
@@ -234,12 +235,14 @@
 
     @media (max-width: 860px) {
       .grid { grid-template-columns: repeat(2, 1fr); }
+      .games .grid { --cols: 2; }
       .planet-wrap { width: 240px; height: 240px; right: -80px; top: 4vh; opacity: .8; }
       .moon { width: 52px; height: 52px; }
     }
     @media (max-width: 520px) {
       main { padding-top: 4.5rem; gap: 2rem; }
-      .grid, .games .grid { grid-template-columns: 1fr; gap: .8rem; }
+      .grid { grid-template-columns: 1fr; gap: .8rem; }
+      .games .grid { --cols: 1; }
       .logo-wrap { padding: 1.2rem 1.6rem; }
       .warp-btn { padding: .55rem .8rem; font-size: .64rem; }
       footer { font-size: .66rem; }
@@ -290,19 +293,23 @@
       <h2 id="games-title">My Roblox Games</h2>
       <div class="grid">
         <!-- order: newest game first, grey "testing" games always last -->
-        <a class="card game" style="--i:6; --c:#5dff9b" href="https://www.roblox.com/games/120803723995287/Unleash-Steal-a-Beast" target="_blank" rel="noopener">
+        <a class="card game" style="--i:6; --c:#ffc04d" href="https://www.roblox.com/games/74425171288299/unnamed" target="_blank" rel="noopener">
+          <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-15f38f9f0f81f772b790fb9fe2a4916b/768/432/Image/Png/noFilter" data-backup="images/qatawat-alhara.jpg" alt="" width="768" height="432" /></span>
+          <span class="info"><span class="txt" lang="ar"><b><bdi>قطاوة الحارة 🐈</bdi></b><span><bdi>امسك القطو قبل ينحاش</bdi></span></span><span class="arrow">↗</span></span>
+        </a>
+        <a class="card game" style="--i:7; --c:#5dff9b" href="https://www.roblox.com/games/120803723995287/Unleash-Steal-a-Beast" target="_blank" rel="noopener">
           <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-49b5e83a037216cfc4b0a44683ffddee/768/432/Image/Png/noFilter" data-backup="images/unleash-steal-a-beast.jpg" alt="" width="768" height="432" /></span>
           <span class="info"><span class="txt"><b>Unleash &amp; Steal a Beast</b><span>Beast Tycoon</span></span><span class="arrow">↗</span></span>
         </a>
-        <a class="card game" style="--i:7; --c:#ff5cc8" href="https://www.roblox.com/games/106105534821512/Chaos-Cat-Shop" target="_blank" rel="noopener">
+        <a class="card game" style="--i:8; --c:#ff5cc8" href="https://www.roblox.com/games/106105534821512/Chaos-Cat-Shop" target="_blank" rel="noopener">
           <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-6e1d6b9560526a7e7bcdec2f9cd1b6ed/500/280/Image/Jpeg/noFilter" data-backup="images/chaos-cat-shop.jpg" alt="" width="500" height="280" /></span>
           <span class="info"><span class="txt"><b>Chaos Cat Shop 🐱</b><span>Breed Cats</span></span><span class="arrow">↗</span></span>
         </a>
-        <a class="card game" style="--i:8; --c:#ff8a3d" href="https://www.roblox.com/games/85135244918078/Trap-Keepers" target="_blank" rel="noopener">
+        <a class="card game" style="--i:9; --c:#ff8a3d" href="https://www.roblox.com/games/85135244918078/Trap-Keepers" target="_blank" rel="noopener">
           <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-451908ed7be0ba92e40656cdba03ac77/500/280/Image/Jpeg/noFilter" data-backup="images/trap-keepers.jpg" alt="" width="500" height="280" /></span>
           <span class="info"><span class="txt"><b>Trap Keepers</b><span>Co-op Defense</span></span><span class="arrow">↗</span></span>
         </a>
-        <a class="card game" style="--i:9; --c:#ff5a4d" href="https://www.roblox.com/games/112707233191873/Dragon-Swarm-Simulator-Dracoria" target="_blank" rel="noopener">
+        <a class="card game" style="--i:10; --c:#ff5a4d" href="https://www.roblox.com/games/112707233191873/Dragon-Swarm-Simulator-Dracoria" target="_blank" rel="noopener">
           <span class="shot"><img src="https://tr.rbxcdn.com/180DAY-0c4d1e9ca595f8bb86964b2888f51d6c/768/432/Image/Png/noFilter" data-backup="images/dracoria.jpg" alt="" width="768" height="432" /></span>
           <span class="info"><span class="txt"><b>Dracoria</b><span>Dragon Swarm Simulator</span></span><span class="arrow">↗</span></span>
         </a>
